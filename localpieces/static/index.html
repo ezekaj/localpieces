@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalPieces</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+    <div class="chat-header">
+        <div class="chat-header-left">
+            <h1>LocalPieces</h1>
+            <select id="chat-model" class="chat-model-select">
+                <option value="">Loading...</option>
+            </select>
+        </div>
+        <div class="chat-header-right">
+            <span id="chat-status" class="chat-status"></span>
+            <button class="btn-icon" onclick="newChat()" title="New chat">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+        </div>
+    </div>
+    <div id="chat-messages" class="chat-messages">
+        <div class="chat-welcome">
+            <h2>LocalPieces AI</h2>
+            <p>Search, save, analyze, explain — just ask.</p>
+            <div class="chat-suggestions">
+                <button class="chat-suggestion" onclick="chatSuggest('List all my snippets')">List my snippets</button>
+                <button class="chat-suggestion" onclick="chatSuggest('Explain my fibonacci code')">Explain fibonacci</button>
+                <button class="chat-suggestion" onclick="chatSuggest('Find code related to authentication')">Find auth code</button>
+                <button class="chat-suggestion" onclick="chatSuggest('What is the system status?')">System status</button>
+            </div>
+        </div>
+    </div>
+    <div id="chat-context-bar" class="chat-context-bar" style="display:none;"></div>
+    <div class="chat-input-area">
+        <textarea id="chat-input" class="chat-textarea" placeholder="Ask anything..." rows="1"></textarea>
+        <button id="chat-send-btn" class="chat-send-btn" onclick="sendChat()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+        </button>
+    </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
